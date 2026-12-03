@@ -46,12 +46,18 @@ class MainActivity : AppCompatActivity() {
             //aggiunge il count di uno al momento del click
             myViewmodel.increaseCount()
             //aggiorna il textview con il nuovo count
-            mainBinding.textCount.text = ""+ myViewmodel.getUpdatedCount().toString()
+            mainBinding.textCount.text = myViewmodel.getUpdatedCount().toString()
         }
         /**
          * Riprendo il dato, così da poterlo salvare e recuperarlo in caso di rotazione
          * aggiornando il dato della textview con il nuovo count
          */
-        mainBinding.textCount.text = ""+ myViewmodel.getUpdatedCount().toString()
+        mainBinding.textCount.text = myViewmodel.getUpdatedCount().toString()
+
+        //Observe the LiveData
+        myViewmodel.count.observe(this){
+            onContentChanged()
+        }
+
     }
 }
