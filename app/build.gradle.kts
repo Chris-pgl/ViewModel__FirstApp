@@ -39,6 +39,10 @@ dependencies {
     //dusplicate class error fix
     implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.0"))
 
+    val lifecycle_versione = "2.6.2"
+    //viewModel
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_versione")
+
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)

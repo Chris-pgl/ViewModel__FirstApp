@@ -7,12 +7,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.ViewModelProvider
 import com.example.viewmodelapp.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
+    /**
+     * Il problema principale di un app è che i dati vengono resettati se l'activity viene rotata
+     * quindi la soluzione è passare i dati al ViewModel per mantenerli in memoria.
+     */
 
-    var count: Int = 0
+
+    lateinit var myViewmodel: MyViewModel
     lateinit var mainBinding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,15 +31,24 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
+        /**
+         * In sintesi,
+         * questa riga di codice, crea o recupera l'istanza del mio ViewModel ed è legata al ciclo di vita dell app
+         */
+        myViewmodel = ViewModelProvider(this).get(MyViewModel::class.java)
+        var count = myViewmodel.count
 
         /**
          * Uso direttamente il mainBinding per prendere le view tramite binding
          * e usare il metodo setOnClickListener per incrementare il contatore
          */
         mainBinding.btnCount.setOnClickListener {
-            count++
-            mainBinding.textCount.text = count.toString()
+            myViewmodel.increaseCount()
+            mainBinding.textCount.text = ""+ myViewmodel.getUpdatedCount().toString()
         }
+        /**
+         * riprendo il dato, così da poterlo salvare e recuperarlo in caso di rotazione
+         */
+        mainBinding.textCount.text = ""+ myViewmodel.getUpdatedCount().toString()
     }
 }
