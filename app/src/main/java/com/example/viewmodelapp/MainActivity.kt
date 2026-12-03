@@ -43,11 +43,14 @@ class MainActivity : AppCompatActivity() {
          * e usare il metodo setOnClickListener per incrementare il contatore
          */
         mainBinding.btnCount.setOnClickListener {
+            //aggiunge il count di uno al momento del click
             myViewmodel.increaseCount()
+            //aggiorna il textview con il nuovo count
             mainBinding.textCount.text = ""+ myViewmodel.getUpdatedCount().toString()
         }
         /**
-         * riprendo il dato, così da poterlo salvare e recuperarlo in caso di rotazione
+         * Riprendo il dato, così da poterlo salvare e recuperarlo in caso di rotazione
+         * aggiornando il dato della textview con il nuovo count
          */
         mainBinding.textCount.text = ""+ myViewmodel.getUpdatedCount().toString()
     }
